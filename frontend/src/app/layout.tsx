@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { Analytics } from "@vercel/analytics/next";
 import { NavigationProgressProvider } from "@/components/navigation-progress";
 import "./globals.css";
 
@@ -14,10 +15,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const ogTitle = "YT Pacer — YouTube Playlist Length Calculator & Study Planner";
+const ogDescription =
+  "Fast, zero-ad YouTube playlist duration calculator, non-linear progress tracker, and .ics study planner.";
+
 export const metadata: Metadata = {
-  title: "YT Pacer — YouTube Playlist Length & Study Planner",
-  description:
-    "Fast, zero-ad YouTube playlist duration calculator, non-linear progress tracker, and .ics study planner.",
+  metadataBase: new URL("https://yt-pacer.vercel.app"),
+  title: ogTitle,
+  description: ogDescription,
+  openGraph: {
+    title: ogTitle,
+    description: ogDescription,
+    url: "https://yt-pacer.vercel.app",
+    siteName: "YT Pacer",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: ogTitle,
+    description: ogDescription,
+  },
+  verification: {
+    google: "8jb78H_I5xUCYutviXdW7vfFmBxeUSoCcun6lFuWLbk",
+  },
 };
 
 export default function RootLayout({
@@ -27,10 +47,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen antialiased`}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           <NavigationProgressProvider>{children}</NavigationProgressProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
