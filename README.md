@@ -1,7 +1,7 @@
 # YouTube Playlist Length & Study Planner
 
 A fast, zero-ad, zero-login YouTube playlist duration calculator, non-linear progress tracker, and `.ics` study planner.
-
+https://yt-pacer.vercel.app
 ## Monorepo Structure
 
 ```text
