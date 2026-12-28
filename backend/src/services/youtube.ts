@@ -4,8 +4,7 @@ import { parseIsoDuration } from "../utils/duration.js";
 import { SAMPLE_PLAYLIST_FIXTURE, SAMPLE_PLAYLIST_ID } from "./sample-fixture.js";
 
 const YT_API_BASE = "https://www.googleapis.com/youtube/v3";
-const PLAYLIST_CACHE_TTL_SECONDS = 6 * 60 * 60; // 6 hours
-const VIDEO_CACHE_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
+const PLAYLIST_CACHE_TTL_SECONDS = 6 * 60 * 60; // 6 hours (21600s)
 
 export class AppError extends Error {
   constructor(
@@ -45,7 +44,7 @@ export class YouTubeService {
       );
     }
 
-    const cacheKey = `playlist:${playlistId}`;
+    const cacheKey = `playlist:v1:${playlistId}`;
     const cached = await this.cache.get<PlaylistResponse>(cacheKey);
     if (cached) {
       return cached;
@@ -57,7 +56,7 @@ export class YouTubeService {
     // 2. Paginate playlistItems.list up to maxVideos
     const { videoRefs, unavailableCount } = await this.fetchPlaylistItems(playlistId);
 
-    // 3. Batch fetch video details (with video-level cache)
+    // 3. Batch fetch video details
     const videoIds = videoRefs.map((v) => v.id);
     const videoDetailsMap = await this.fetchVideosBatched(videoIds);
 
@@ -252,19 +251,6 @@ export class YouTubeService {
     const result = new Map<string, CachedVideoMeta>();
     if (videoIds.length === 0) return result;
 
-    const cacheKeys = videoIds.map((id) => `video:${id}`);
-    const cachedMap = await this.cache.mget<CachedVideoMeta>(cacheKeys);
-
-    const missingIds: string[] = [];
-    for (const id of videoIds) {
-      const cached = cachedMap[`video:${id}`];
-      if (cached) {
-        result.set(id, cached);
-      } else {
-        missingIds.push(id);
-      }
-    }
-
     interface VideosListResponse {
       items?: Array<{
         id?: string;
@@ -277,10 +263,8 @@ export class YouTubeService {
       }>;
     }
 
-    const toCache: Array<{ key: string; value: CachedVideoMeta; ttlSeconds: number }> = [];
-
-    for (let i = 0; i < missingIds.length; i += 50) {
-      const batch = missingIds.slice(i, i + 50);
+    for (let i = 0; i < videoIds.length; i += 50) {
+      const batch = videoIds.slice(i, i + 50);
       const data = await this.fetchYouTubeJson<VideosListResponse>("videos", {
         part: "snippet,contentDetails",
         id: batch.join(","),
@@ -301,16 +285,7 @@ export class YouTubeService {
             null,
         };
         result.set(item.id, meta);
-        toCache.push({
-          key: `video:${item.id}`,
-          value: meta,
-          ttlSeconds: VIDEO_CACHE_TTL_SECONDS,
-        });
       }
-    }
-
-    if (toCache.length > 0) {
-      await this.cache.mset(toCache);
     }
 
     return result;

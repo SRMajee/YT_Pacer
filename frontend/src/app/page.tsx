@@ -7,7 +7,7 @@ export default function HomePage() {
       <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <span className="text-sm font-semibold tracking-tight">
-            YT Playlist Planner
+            YT Pacer
           </span>
           <ThemeToggle />
         </div>

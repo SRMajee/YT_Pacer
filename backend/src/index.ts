@@ -1,6 +1,5 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { NoopCacheStore } from "./cache/noop-cache.js";
 import { createPlaylistRouter, type BackendBindings } from "./routes/playlist.js";
 import { AppError } from "./services/youtube.js";
 
@@ -8,11 +7,8 @@ const app = new Hono<{ Bindings: BackendBindings }>();
 
 app.use("*", cors());
 
-// Phase 1: NoopCacheStore wired via DI. Phase 2: swap with CloudflareKvCacheStore.
-const cacheStore = new NoopCacheStore();
-
 app.get("/health", (c) => c.json({ ok: true }));
-app.route("/api/playlist", createPlaylistRouter(cacheStore));
+app.route("/api/playlist", createPlaylistRouter());
 
 app.onError((err, c) => {
   if (err instanceof AppError) {

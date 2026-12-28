@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import type { PlaylistResponse } from "@yt-planner/shared";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle, Check, Link2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PacingBar } from "@/components/pacing-bar";
 import { PlaylistInput } from "@/components/playlist-input";
@@ -24,6 +24,7 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
   const [playbackSpeed, setPlaybackSpeed] = React.useState<number>(1);
   const [focusedIndex, setFocusedIndex] = React.useState<number>(0);
   const [copiedMarkdown, setCopiedMarkdown] = React.useState(false);
+  const [copiedLink, setCopiedLink] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   // Hydrate non-linear progress from localStorage
@@ -109,6 +110,17 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
     }
   };
 
+  const handleCopyLink = async () => {
+    const url = `https://www.youtube.com/playlist?list=${playlist.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Ignore clipboard errors
+    }
+  };
+
   const handleSelectVideoFromBar = (videoId: string, index: number) => {
     setFocusedIndex(index);
     const el = document.getElementById(`video-row-${videoId}`);
@@ -122,9 +134,12 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <Link
             href="/"
-            className="shrink-0 text-sm font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]"
+            className="group flex shrink-0 flex-col text-sm font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]"
           >
-            YT Playlist Planner
+            <span>YT Pacer</span>
+            <span className="mt-0.5 font-mono text-[10px] uppercase leading-none tracking-[0.14em] text-[var(--text-secondary)] transition-colors group-hover:text-[var(--text-primary)]">
+              HOME
+            </span>
           </Link>
           <div className="hidden max-w-md flex-1 sm:block">
             <PlaylistInput inputRef={inputRef} compact />
@@ -154,10 +169,30 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
             <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
               {playlist.title}
             </h1>
-            <p className="text-xs text-[var(--text-secondary)]">
-              {playlist.channelTitle} ·{" "}
-              <span className="font-mono-tabular">{playlist.id}</span>
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start">
+              <p className="text-xs text-[var(--text-secondary)]">
+                {playlist.channelTitle} ·{" "}
+                <span className="font-mono-tabular">{playlist.id}</span>
+              </p>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex items-center gap-1 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                title="Copy YouTube playlist URL"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3 w-3 text-[var(--success)]" />
+                    <span className="text-[var(--success)]">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-3 w-3" />
+                    <span>Copy link</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">

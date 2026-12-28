@@ -162,7 +162,7 @@ export function generateStudyPlanIcs(
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//YT Playlist Planner//Study Plan//EN",
+    "PRODID:-//YT Pacer//Study Plan//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
   ];

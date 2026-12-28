@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "YT Playlist Length & Study Planner",
+  title: "YT Pacer — YouTube Playlist Length & Study Planner",
   description:
     "Fast, zero-ad YouTube playlist duration calculator, non-linear progress tracker, and .ics study planner.",
 };
