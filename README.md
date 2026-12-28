@@ -77,4 +77,4 @@ This runs both workspaces concurrently:
 3. **Adding UI Features (`/frontend`)**:
    - Keep semantic CSS variables in `frontend/src/app/globals.css` (`--bg-canvas`, `--bg-surface`, `--border-hairline`, `--text-primary`, `--text-secondary`, `--accent`, `--success`) for Light/Dark parity.
    - Use `.font-mono-tabular` on all durations, counts, and percentages to prevent layout jitter.
-   - Keep `README.md` updated whenever new environment variables, scripts, or workspace packages are added.
+   - Keep `README.md` updated whenever new environment variables, scripts, or workspace packages are added. 
