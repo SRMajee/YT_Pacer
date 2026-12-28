@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --border-hairline: #E5E4DF;
+  --text-primary: #141413;
+  --text-secondary: #666560;
+  --accent: #D93829;
+  --accent-fg: #FFFFFF;
+  --success: #2F7D57;
+}
+
+.dark {
+  --bg-canvas: #111110;
+  --bg-surface: #1A1A18;
+  --border-hairline: #2A2A27;
+  --text-primary: #EDEDEA;
+  --text-secondary: #8E8D86;
+  --accent: #F05243;
+  --accent-fg: #111110;
+  --success: #45A576;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* View Transitions API for circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Slim 4px hairline scrollbar for Visual Pacing Bar */
+.scrollbar-hairline {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hairline) transparent;
+}
+.scrollbar-hairline::-webkit-scrollbar {
+  height: 4px;
+}
+.scrollbar-hairline::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-hairline::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+}
+
+@keyframes loading-bar-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
