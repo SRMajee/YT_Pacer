@@ -12,13 +12,22 @@ const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:8787";
  * `/p/[playlistId]/page.tsx` share a single backend fetch per SSR render.
  */
 export const fetchPlaylistSSR = cache(
-  async (playlistId: string): Promise<FetchPlaylistResult> => {
+  async (
+    playlistId: string,
+    customApiKey?: string
+  ): Promise<FetchPlaylistResult> => {
     try {
       const url = new URL("/api/playlist", BACKEND_URL);
       url.searchParams.set("input", playlistId);
 
+      const headers: HeadersInit = {};
+      if (customApiKey?.trim()) {
+        headers["X-YouTube-Api-Key"] = customApiKey.trim();
+      }
+
       const res = await fetch(url.toString(), {
         cache: "no-store",
+        headers,
       });
 
       const body = await res.json();

@@ -5,7 +5,13 @@ import { AppError } from "./services/youtube.js";
 
 const app = new Hono<{ Bindings: BackendBindings }>();
 
-app.use("*", cors());
+app.use(
+  "*",
+  cors({
+    origin: "*",
+    allowHeaders: ["Content-Type", "X-YouTube-Api-Key"],
+  })
+);
 
 app.get("/health", (c) => c.json({ ok: true }));
 app.route("/api/playlist", createPlaylistRouter());

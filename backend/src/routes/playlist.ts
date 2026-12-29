@@ -30,10 +30,12 @@ export function createPlaylistRouter(cache?: CacheStore) {
       cache ??
       (c.env?.PLAYLIST_CACHE ? new KvCacheStore(c.env.PLAYLIST_CACHE) : new NoopCacheStore());
 
+    const customApiKey = c.req.header("X-YouTube-Api-Key")?.trim();
+    const apiKey = customApiKey || c.env?.YOUTUBE_API_KEY;
     const maxVideos = Number.parseInt(c.env?.MAX_VIDEOS ?? "500", 10) || 500;
-    const service = new YouTubeService(c.env?.YOUTUBE_API_KEY, requestCache, maxVideos);
+    const service = new YouTubeService(apiKey, requestCache, maxVideos);
 
-    if (requestCache instanceof NoopCacheStore || !c.env?.YOUTUBE_API_KEY) {
+    if (requestCache instanceof NoopCacheStore || !apiKey) {
       const data = await service.getPlaylist(playlistId);
       c.header("X-Cache", "BYPASS");
       return c.json(data, 200);
