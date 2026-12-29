@@ -41,7 +41,7 @@ export function StickySummaryBar({
   const avgSeconds = totalVideos > 0 ? totalDurationSeconds / totalVideos / playbackSpeed : 0;
 
   return (
-    <div className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+    <div className="sticky top-12 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         {/* Key Metrics */}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">

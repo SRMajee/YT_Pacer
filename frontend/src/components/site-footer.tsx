@@ -19,6 +19,17 @@ export function SiteFooter() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = apiKey.trim();
@@ -49,8 +60,8 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-[var(--text-secondary)]">
+      <footer className="fixed inset-x-0 bottom-0 z-40 h-10 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-[var(--text-secondary)]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>© 2026 YT Pacer · Made by Sumesh Majee</span>
             <span aria-hidden="true">·</span>
@@ -83,7 +94,7 @@ export function SiteFooter() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="w-full max-w-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-lg"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 text-[var(--text-primary)] shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

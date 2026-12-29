@@ -57,6 +57,8 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
   // Global keyboard shortcuts: / to focus input, j/k to navigate, x to toggle
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+
       const target = e.target as HTMLElement | null;
       const isTyping =
         target &&
@@ -128,10 +130,10 @@ export function PlaylistDashboard({ data }: PlaylistDashboardProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] pt-12 text-[var(--text-primary)]">
       {/* Top Bar */}
-      <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+      <header className="fixed inset-x-0 top-0 z-40 h-12 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-4 px-4">
           <Link
             href="/"
             className="group flex shrink-0 flex-col text-sm font-semibold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]"

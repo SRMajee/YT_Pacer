@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
 import { NavigationProgressProvider } from "@/components/navigation-progress";
+import { FaqSection } from "@/components/faq-section";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
@@ -58,8 +59,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <NavigationProgressProvider>
-            <div className="flex min-h-screen flex-col">
+            <div className="flex min-h-screen flex-col pb-14">
               <div className="flex-1">{children}</div>
+              <FaqSection />
               <SiteFooter />
             </div>
           </NavigationProgressProvider>

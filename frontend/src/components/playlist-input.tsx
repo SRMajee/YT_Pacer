@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigationProgress } from "@/components/navigation-progress";
 
-const SAMPLE_PLAYLIST_ID = "PLhQjrBD2T381WAXg5i4-iy485R5v4X_sM";
+const SAMPLE_PLAYLIST_ID = "PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx";
 
 interface PlaylistInputProps {
   initialValue?: string;
@@ -26,6 +26,27 @@ export function PlaylistInput({
   const [isPending, startTransition] = React.useTransition();
   const [value, setValue] = React.useState(initialValue);
   const [error, setError] = React.useState<string | null>(null);
+  const localInputRef = React.useRef<HTMLInputElement | null>(null);
+  const resolvedRef = inputRef ?? localInputRef;
+
+  React.useEffect(() => {
+    if (inputRef) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable);
+      if (e.key === "/" && !isTyping) {
+        e.preventDefault();
+        resolvedRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [inputRef, resolvedRef]);
 
   const navigateToPlaylist = (id: string) => {
     startNavigation();
@@ -55,7 +76,7 @@ export function PlaylistInput({
       <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <Input
-            ref={inputRef}
+            ref={resolvedRef}
             type="text"
             value={value}
             onChange={(e) => {
@@ -100,7 +121,7 @@ export function PlaylistInput({
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="h-3 w-3 text-[var(--accent)]" />
-            <span>Try Sample Playlist (CS50x 2024)</span>
+            <span>Try Sample Playlist (Computer Networks)</span>
           </button>
         </div>
       )}

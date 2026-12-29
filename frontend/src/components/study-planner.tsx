@@ -104,7 +104,7 @@ export function StudyPlanner({
           <span>Study Planner (.ics)</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[min(92vw,540px)] space-y-4 p-4">
+      <PopoverContent className="max-h-[85vh] w-[min(92vw,540px)] space-y-4 overflow-y-auto p-4">
         {/* Compact Summary Header */}
         <div className="space-y-1 border-b border-[var(--border-hairline)] pb-3">
           <div className="flex items-center justify-between">
