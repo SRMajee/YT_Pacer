@@ -1,119 +1,139 @@
-import type { PlaylistResponse } from "@yt-planner/shared";
+﻿import type { PlaylistResponse } from "@yt-planner/shared";
 
-export const SAMPLE_PLAYLIST_ID = "PLhQjrBD2T381WAXg5i4-iy485R5v4X_sM";
+export const SAMPLE_PLAYLIST_ID = "PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R";
 
 export const SAMPLE_PLAYLIST_FIXTURE: PlaylistResponse = {
-  playlist: {
-    id: SAMPLE_PLAYLIST_ID,
-    title: "CS50x 2024 — Introduction to Computer Science",
-    channelTitle: "CS50",
-    thumbnailUrl: "https://i.ytimg.com/vi/3LPJfIKxwWc/mqdefault.jpg",
-    totalReportedCount: 11,
-    fetchedCount: 11,
-    unavailableCount: 0,
-    isTruncated: false,
-    totalDurationSeconds: 83420,
-    averageDurationSeconds: 7584,
-  },
-  videos: [
-    {
-      id: "3LPJfIKxwWc",
-      title: "CS50x 2024 - Lecture 0 - Scratch",
-      channelTitle: "CS50",
-      position: 0,
-      durationSeconds: 7140,
-      thumbnailUrl: "https://i.ytimg.com/vi/3LPJfIKxwWc/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=3LPJfIKxwWc&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "cwtpLIWylAw",
-      title: "CS50x 2024 - Lecture 1 - C",
-      channelTitle: "CS50",
-      position: 1,
-      durationSeconds: 8520,
-      thumbnailUrl: "https://i.ytimg.com/vi/cwtpLIWylAw/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=cwtpLIWylAw&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "4vU4aEFmTSo",
-      title: "CS50x 2024 - Lecture 2 - Arrays",
-      channelTitle: "CS50",
-      position: 2,
-      durationSeconds: 7800,
-      thumbnailUrl: "https://i.ytimg.com/vi/4vU4aEFmTSo/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=4vU4aEFmTSo&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "jZzyERW7h1A",
-      title: "CS50x 2024 - Lecture 3 - Algorithms",
-      channelTitle: "CS50",
-      position: 3,
-      durationSeconds: 7440,
-      thumbnailUrl: "https://i.ytimg.com/vi/jZzyERW7h1A/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=jZzyERW7h1A&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "F9-yqoS7b8w",
-      title: "CS50x 2024 - Lecture 4 - Memory",
-      channelTitle: "CS50",
-      position: 4,
-      durationSeconds: 8100,
-      thumbnailUrl: "https://i.ytimg.com/vi/F9-yqoS7b8w/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=F9-yqoS7b8w&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "0euvEdzs2GM",
-      title: "CS50x 2024 - Lecture 5 - Data Structures",
-      channelTitle: "CS50",
-      position: 5,
-      durationSeconds: 7620,
-      thumbnailUrl: "https://i.ytimg.com/vi/0euvEdzs2GM/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=0euvEdzs2GM&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "Ehi9Q6S30-0",
-      title: "CS50x 2024 - Lecture 6 - Python",
-      channelTitle: "CS50",
-      position: 6,
-      durationSeconds: 7920,
-      thumbnailUrl: "https://i.ytimg.com/vi/Ehi9Q6S30-0/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=Ehi9Q6S30-0&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "1R_a81v598E",
-      title: "CS50x 2024 - Lecture 7 - SQL",
-      channelTitle: "CS50",
-      position: 7,
-      durationSeconds: 7380,
-      thumbnailUrl: "https://i.ytimg.com/vi/1R_a81v598E/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=1R_a81v598E&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "2V625r2247E",
-      title: "CS50x 2024 - Lecture 8 - HTML, CSS, JavaScript",
-      channelTitle: "CS50",
-      position: 8,
-      durationSeconds: 8220,
-      thumbnailUrl: "https://i.ytimg.com/vi/2V625r2247E/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=2V625r2247E&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "a_B001i1_sU",
-      title: "CS50x 2024 - Lecture 9 - Flask",
-      channelTitle: "CS50",
-      position: 9,
-      durationSeconds: 7980,
-      thumbnailUrl: "https://i.ytimg.com/vi/a_B001i1_sU/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=a_B001i1_sU&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-    {
-      id: "W8k9zL8S_A0",
-      title: "CS50x 2024 - Lecture 10 - Cybersecurity",
-      channelTitle: "CS50",
-      position: 10,
-      durationSeconds: 5300,
-      thumbnailUrl: "https://i.ytimg.com/vi/W8k9zL8S_A0/mqdefault.jpg",
-      url: `https://www.youtube.com/watch?v=W8k9zL8S_A0&list=${SAMPLE_PLAYLIST_ID}`,
-    },
-  ],
-};
+    "playlist":  {
+                     "id":  "PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R",
+                     "title":  "CS50x 2025 Lectures",
+                     "channelTitle":  "CS50",
+                     "thumbnailUrl":  "https://i.ytimg.com/vi/h6lqxDwUmJQ/mqdefault.jpg",
+                     "totalReportedCount":  13,
+                     "fetchedCount":  13,
+                     "unavailableCount":  0,
+                     "isTruncated":  false,
+                     "totalDurationSeconds":  94939,
+                     "averageDurationSeconds":  7303
+                 },
+    "videos":  [
+                   {
+                       "id":  "h6lqxDwUmJQ",
+                       "title":  "CS50x 2025 - Introduction",
+                       "channelTitle":  "CS50",
+                       "position":  0,
+                       "durationSeconds":  104,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/h6lqxDwUmJQ/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=h6lqxDwUmJQ\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "2WtPyqwTLKM",
+                       "title":  "CS50x 2025 - Lecture 0 - Scratch",
+                       "channelTitle":  "CS50",
+                       "position":  1,
+                       "durationSeconds":  7136,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/2WtPyqwTLKM/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=2WtPyqwTLKM\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "89cbCbWrM4U",
+                       "title":  "CS50x 2025 - Lecture 1 - C",
+                       "channelTitle":  "CS50",
+                       "position":  2,
+                       "durationSeconds":  9271,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/89cbCbWrM4U/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=89cbCbWrM4U\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "Y8qnryVy5sQ",
+                       "title":  "CS50x 2025 - Lecture 2 - Arrays",
+                       "channelTitle":  "CS50",
+                       "position":  3,
+                       "durationSeconds":  7818,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/Y8qnryVy5sQ/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=Y8qnryVy5sQ\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "iCx3zwK8Ms8",
+                       "title":  "CS50x 2025 - Lecture 3 - Algorithms",
+                       "channelTitle":  "CS50",
+                       "position":  4,
+                       "durationSeconds":  7595,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/iCx3zwK8Ms8/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=iCx3zwK8Ms8\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "kcRdFGbzR1I",
+                       "title":  "CS50x 2025 - Lecture 4 - Memory",
+                       "channelTitle":  "CS50",
+                       "position":  5,
+                       "durationSeconds":  8791,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/kcRdFGbzR1I/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=kcRdFGbzR1I\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "aV8LlSmd1E8",
+                       "title":  "CS50x 2025 - Lecture 5 - Data Structures",
+                       "channelTitle":  "CS50",
+                       "position":  6,
+                       "durationSeconds":  7418,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/aV8LlSmd1E8/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=aV8LlSmd1E8\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "0eNc5lJfZFM",
+                       "title":  "CS50x 2025 - Lecture 6 - Python",
+                       "channelTitle":  "CS50",
+                       "position":  7,
+                       "durationSeconds":  7861,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/0eNc5lJfZFM/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=0eNc5lJfZFM\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "1HuD2ryeOLg",
+                       "title":  "CS50x 2025 - Artificial Intelligence",
+                       "channelTitle":  "CS50",
+                       "position":  8,
+                       "durationSeconds":  3361,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/1HuD2ryeOLg/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=1HuD2ryeOLg\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "ZA25WHO62ZA",
+                       "title":  "CS50x 2025 - Lecture 7 - SQL",
+                       "channelTitle":  "CS50",
+                       "position":  9,
+                       "durationSeconds":  9468,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/ZA25WHO62ZA/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=ZA25WHO62ZA\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "xiWUL3M9D8c",
+                       "title":  "CS50x 2025 - Lecture 8 - HTML, CSS, JavaScript",
+                       "channelTitle":  "CS50",
+                       "position":  10,
+                       "durationSeconds":  11643,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/xiWUL3M9D8c/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=xiWUL3M9D8c\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "1r-dFbPQ7Z8",
+                       "title":  "CS50x 2025 - Lecture 9 - Flask",
+                       "channelTitle":  "CS50",
+                       "position":  11,
+                       "durationSeconds":  11025,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/1r-dFbPQ7Z8/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=1r-dFbPQ7Z8\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   },
+                   {
+                       "id":  "WGEy-Bu5Hos",
+                       "title":  "CS50x 2025 - Lecture 10 - The End",
+                       "channelTitle":  "CS50",
+                       "position":  12,
+                       "durationSeconds":  3448,
+                       "thumbnailUrl":  "https://i.ytimg.com/vi/WGEy-Bu5Hos/mqdefault.jpg",
+                       "url":  "https://www.youtube.com/watch?v=WGEy-Bu5Hos\u0026list=PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R"
+                   }
+               ]
+}
+;
+

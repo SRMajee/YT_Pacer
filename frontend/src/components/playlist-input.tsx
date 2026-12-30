@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigationProgress } from "@/components/navigation-progress";
 
-const SAMPLE_PLAYLIST_ID = "PLBlnK6fEyqRgMCUAG0XRw78UA8qnv6jEx";
+const SAMPLE_PLAYLIST_ID = "PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R";
 
 interface PlaylistInputProps {
   initialValue?: string;
@@ -121,7 +121,7 @@ export function PlaylistInput({
             className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="h-3 w-3 text-[var(--accent)]" />
-            <span>Try Sample Playlist (Computer Networks)</span>
+            <span>Try Sample Playlist (CS50x 2025)</span>
           </button>
         </div>
       )}
