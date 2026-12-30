@@ -3,7 +3,7 @@
 A fast, ad-free YouTube playlist length calculator, study planner, and progress tracker.
 
 - **Live App:** [https://yt-pacer.vercel.app](https://yt-pacer.vercel.app)
-- **Pre-loaded CS50 Demo:** [https://yt-pacer.vercel.app/p/PLhQjrBD2T381WAeldaXTxfumt6C21bH4b](https://yt-pacer.vercel.app/p/PLhQjrBD2T381WAeldaXTxfumt6C21bH4b)
+- **Pre-loaded CS50 Demo:** [https://yt-pacer.vercel.app/p/PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R](https://yt-pacer.vercel.app/p/PLhQjrBD2T383q7Vn8QnTsVgSvyLpsqL_R)
 
 <!-- Add demo.gif here -->
 
